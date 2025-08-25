@@ -1,0 +1,75 @@
+{
+	"name": "focus-flow",
+	"displayName": "Focus Flow",
+	"description": "A Pomodoro timer with VS Code status bar & dashboard tracking.",
+	"version": "0.0.1",
+	"publisher": "rishiverse",
+	"engines": {
+		"vscode": "^1.100.0"
+	},
+	"categories": [
+		"Productivity"
+	],
+	"icon": "media/icon.png",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/rishi/focus-flow"
+	},
+	"activationEvents": [
+		"onCommand:focusFlow.startTimer",
+		"onCommand:focusFlow.stopTimer",
+		"onCommand:focusFlow.showDashboard"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "focusFlow.startTimer",
+				"title": "Focus Flow: Start Pomodoro"
+			},
+			{
+				"command": "focusFlow.stopTimer",
+				"title": "Focus Flow: Stop Pomodoro"
+			},
+			{
+				"command": "focusFlow.showDashboard",
+				"title": "Focus Flow: Show Dashboard"
+			}
+		]
+	},
+	"configuration": {
+		"type": "object",
+		"title": "Focus Flow Settings",
+		"properties": {
+			"focusFlow.workDuration": {
+				"type": "number",
+				"default": 25,
+				"description": "Work session length in minutes"
+			},
+			"focusFlow.breakDuration": {
+				"type": "number",
+				"default": 5,
+				"description": "Break session length in minutes"
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"lint": "eslint",
+		"watch": "tsc -watch -p ./"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.13.0",
+		"@stylistic/eslint-plugin": "^2.9.0",
+		"@types/node": "^22",
+		"@types/vscode": "^1.100.0",
+		"eslint": "^9.13.0",
+		"typescript": "^5.8.2",
+		"typescript-eslint": "^8.26.0"
+	},
+	"dependencies": {
+		"chart.js": "^4.5.0"
+	},
+	"license": "MIT"
+}
